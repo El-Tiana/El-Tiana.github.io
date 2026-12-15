@@ -1,0 +1,19 @@
+# Claude Code (private, never published)
+CLAUDE.local.md
+CLAUDE.md
+.claude/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies and builds
+node_modules/
+dist/
+.cache/
+.astro/
+
+# Env
+.env
+.env.*

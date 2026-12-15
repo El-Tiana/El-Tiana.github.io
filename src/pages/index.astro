@@ -1,0 +1,313 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { links, intro, education, skills, projectGroups, publication, experience } from '../data/content';
+---
+
+<Layout title="El-Tiana Gracia Hanitriniaina | Portfolio">
+  <header class="nav">
+    <a class="nav-mark" href="#top">Gracia</a>
+    <nav>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#publication">Publication</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero textured" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <div class="bar"></div>
+        <p class="eyebrow">Développeur full-stack · Data</p>
+        <h1 class="hero-name">El-Tiana Gracia<br />Hanitriniaina</h1>
+        <p class="hero-intro">{intro.pitch}</p>
+        <div class="actions">
+          <a class="button" href={links.cv} download>Télécharger le CV</a>
+          <a class="button button-ghost" href="#contact">Me contacter</a>
+        </div>
+        <div class="socials">
+          <a href={links.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={`mailto:${links.email}`}>Email</a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Basé à</dt><dd>Rennes, France</dd></div>
+        <div><dt>Actuellement</dt><dd>MSc Big Data à Epitech Rennes</dd></div>
+        <div><dt>Diplômé</dt><dd>MSc Intelligence Artificielle et Machine Learning (UTM)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <main>
+    <section class="block" id="parcours">
+      <div class="wrap">
+        <div class="head reveal"><div class="bar"></div><h2>Parcours</h2></div>
+        <div class="parcours-grid">
+          <div class="why reveal">
+            <h3>Pourquoi la data</h3>
+            {intro.whyData.map((p) => <p>{p}</p>)}
+          </div>
+          <ol class="timeline reveal">
+            {education.map((e) => (
+              <li>
+                <span class="when">{e.dates}</span>
+                <h3>{e.degree}</h3>
+                <p class="where">{e.school}</p>
+                {e.note && <p class="note">{e.note}</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-warm" id="competences">
+      <div class="wrap">
+        <div class="head reveal"><div class="bar"></div><h2>Compétences</h2></div>
+        <div class="bento">
+          {skills.map((group) => (
+            <div class="tile reveal">
+              <h3>{group.name}</h3>
+              <ul class="tags">{group.items.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projets">
+      <div class="wrap">
+        <div class="head reveal"><div class="bar"></div><h2>Projets</h2></div>
+        {projectGroups.map((group) => (
+          <div class="group">
+            <div class="group-head reveal"><h3>{group.name}</h3><p>{group.subtitle}</p></div>
+            <div class="projects">
+              {group.projects.map((p) => (
+                <article class="project reveal">
+                  <p class="project-label">{p.label}</p>
+                  <h4>{p.title}</h4>
+                  <p class="project-team">{p.team}</p>
+                  <p class="project-summary">{p.summary}</p>
+                  {p.keyFigures && <ul class="figures">{p.keyFigures.map((f) => <li>{f}</li>)}</ul>}
+                  <ul class="tags">{p.tools.map((t) => <li>{t}</li>)}</ul>
+                  <details>
+                    <summary><span class="more">Afficher plus</span><span class="less">Afficher moins</span></summary>
+                    <div class="project-details">
+                      {p.context && <><h5>Contexte</h5><p>{p.context}</p></>}
+                      {p.approach && <><h5>Approche</h5><p>{p.approach}</p></>}
+                      {p.features && <><h5>Fonctionnalités</h5><ul>{p.features.map((f) => <li>{f}</li>)}</ul></>}
+                      {p.results && <><h5>Résultats</h5><ul>{p.results.map((r) => <li>{r}</li>)}</ul></>}
+                      {p.limits && <><h5>Limites</h5><p>{p.limits}</p></>}
+                      {p.role && <><h5>Ma part</h5><p>{p.role}</p></>}
+                    </div>
+                  </details>
+                  {p.url && <a class="project-link" href={p.url} target="_blank" rel="noopener">Voir sur GitHub</a>}
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="block block-dark" id="publication">
+      <div class="wrap">
+        <div class="head reveal"><div class="bar"></div><h2>Publication</h2></div>
+        <article class="paper reveal">
+          <p class="paper-venue">{publication.status}</p>
+          <h3>{publication.title}</h3>
+          <p class="paper-authors">{publication.authors} ({publication.year})</p>
+          {publication.url && <a class="paper-link" href={publication.url} target="_blank" rel="noopener">Lire l’article</a>}
+        </article>
+      </div>
+    </section>
+
+    <section class="block block-warm" id="experiences">
+      <div class="wrap">
+        <div class="head reveal"><div class="bar"></div><h2>Expériences</h2></div>
+        <ol class="jobs">
+          {experience.map((job) => (
+            <li class="job reveal">
+              <div class="job-head">
+                <h3>{job.role}</h3>
+                <span class="pill">{job.dates}</span>
+              </div>
+              <p class="company">{job.company} · {job.place}</p>
+              {job.summary && <p class="job-summary">{job.summary}</p>}
+              <ul class="points">{job.points.map((p) => <li>{p}</li>)}</ul>
+              <ul class="tags">{job.stack.map((s) => <li>{s}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact textured" id="contact">
+      <div class="wrap reveal">
+        <div class="bar"></div>
+        <h2>Me contacter</h2>
+        <p>Le plus simple est de m’écrire par email. Je suis aussi sur LinkedIn et GitHub.</p>
+        <div class="actions">
+          <a class="button" href={`mailto:${links.email}`}>{links.email}</a>
+          <a class="button button-ghost" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="button button-ghost" href={links.github} target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 El-Tiana Gracia Hanitriniaina · Réalisé avec Astro</div>
+  </footer>
+</Layout>
+
+<style>
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+  .bar { width: 40px; height: 3px; background: var(--ochre); margin-bottom: 1.25rem; }
+  .textured { background-color: var(--sage); background-image: radial-gradient(rgb(225 183 129 / 0.16) 1px, transparent 1.5px); background-size: 22px 22px; }
+
+  /* Floating pill nav */
+  .nav { position: fixed; top: 0.9rem; left: 50%; transform: translateX(-50%); width: min(1120px, calc(100% - 2rem)); z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 0.7rem 1.4rem; background: var(--sage-dark); border: 1px solid rgb(225 183 129 / 0.2); border-radius: 999px; box-shadow: 0 10px 30px rgb(28 34 52 / 0.25); }
+  .nav a { color: var(--sage-mist-small); text-decoration: none; font-family: var(--mono); font-size: 0.8rem; transition: color 150ms; }
+  .nav a:hover { color: var(--ochre); }
+  .nav nav { display: flex; gap: 1.5rem; overflow-x: auto; white-space: nowrap; }
+  .nav-mark { font-family: 'Archivo', system-ui, sans-serif; font-weight: 700; font-size: 1.05rem !important; color: var(--paper) !important; }
+
+  /* Hero */
+  .hero { color: var(--paper); padding: 9rem 0 6.5rem; background-image: radial-gradient(rgb(225 183 129 / 0.14) 1px, transparent 1.5px), radial-gradient(ellipse 60% 70% at 85% 30%, rgb(225 183 129 / 0.16), transparent 70%), linear-gradient(160deg, var(--sage), var(--sage-dark)); background-size: 22px 22px, auto, auto; }
+  .hero-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: center; }
+  .hero-text > * { animation: rise 700ms var(--ease) both; }
+  .hero-text > :nth-child(2) { animation-delay: 60ms; }
+  .hero-text > :nth-child(3) { animation-delay: 120ms; }
+  .hero-text > :nth-child(4) { animation-delay: 180ms; }
+  .hero-text > :nth-child(5) { animation-delay: 240ms; }
+  .hero-text > :nth-child(6) { animation-delay: 300ms; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ochre); margin: 0 0 0.75rem; }
+  .hero-name { font-size: clamp(2.4rem, 5.5vw, 4.2rem); letter-spacing: -0.02em; line-height: 1.05; }
+  .hero-intro { font-size: 1.1rem; color: var(--sage-mist-small); max-width: 36rem; margin: 1.5rem 0 2rem; }
+  .socials { display: flex; gap: 1.25rem; margin-top: 1.5rem; font-size: 0.9rem; }
+  .socials a { color: var(--paper); }
+  .facts { margin: 0; padding: 1.75rem; background: var(--sage-deep); border: 1px solid rgb(225 183 129 / 0.35); border-radius: var(--radius); box-shadow: 0 20px 50px rgb(28 34 52 / 0.25); animation: rise 800ms 200ms var(--ease) both; }
+  .facts div + div { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .facts dt { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ochre); }
+  .facts dd { margin: 0.2rem 0 0; color: var(--paper); font-weight: 600; }
+
+  /* Buttons */
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .button { display: inline-block; background: var(--sage-deep); color: var(--paper); text-decoration: none; padding: 0.7rem 1.4rem; border-bottom: 2px solid var(--ochre); border-radius: 8px 8px 0 0; font-weight: 600; transition: background-color 180ms, transform 180ms var(--ease); }
+  .button:hover { background: #435551; transform: translateY(-2px); }
+  .button-ghost { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+  .button-ghost:hover { background: rgb(255 255 255 / 0.08); }
+
+  /* Sections */
+  .block { padding: 6rem 0; }
+  .block-warm { background: var(--paper-warm); }
+  .head { margin-bottom: 3rem; }
+  .head h2 { font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -0.02em; color: var(--ink); }
+  .head p { color: var(--muted); font-size: 1.05rem; margin: 0.5rem 0 0; }
+  .block-dark { background: var(--sage-dark); color: var(--paper); }
+  .block-dark .head h2 { color: var(--paper); }
+
+  /* Shared tags */
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { background: var(--chip-light); color: var(--sage-deep); font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+
+  /* Parcours: why data + education timeline */
+  .parcours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+  .why h3 { font-size: 1.3rem; color: var(--ink); margin-bottom: 1rem; }
+  .why p { color: var(--text); margin: 0 0 1rem; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.75rem; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
+  .timeline li { position: relative; padding-bottom: 2rem; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ''; position: absolute; left: calc(-1.75rem + 1px); top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--sage); }
+  .timeline li:last-child::before { background: var(--ochre); border-color: var(--ochre); box-shadow: 0 0 0 4px rgb(225 183 129 / 0.25); }
+  .when { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--sage); }
+  .timeline h3 { font-size: 1.1rem; color: var(--ink); margin: 0.2rem 0; }
+  .where { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .note { margin: 0.3rem 0 0; color: var(--sage-deep); font-size: 0.9rem; font-weight: 600; }
+
+  /* Compétences */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .tile { background: var(--paper); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); transition: transform 250ms var(--ease), box-shadow 250ms var(--ease); }
+  .tile:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+  .tile h3 { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--sage); margin-bottom: 0.8rem; }
+
+  /* Projects: summary card, details behind "Afficher plus" (native <details>, no JS) */
+  .group + .group { margin-top: 4rem; }
+  .group-head { margin-bottom: 1.5rem; }
+  .group-head h3 { font-size: 1.4rem; color: var(--ink); }
+  .group-head p { margin: 0.3rem 0 0; color: var(--muted); }
+  /* Equal-height cards; while one is expanded it takes the full width and rows go back to their natural height */
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); grid-auto-rows: 1fr; gap: 1.25rem; }
+  .projects:has(details[open]) { grid-auto-rows: auto; }
+  .project { display: flex; flex-direction: column; background: var(--paper); border-radius: var(--radius); padding: 1.6rem; box-shadow: var(--shadow); transition: box-shadow 250ms var(--ease); }
+  .project:has(details[open]) { grid-column: 1 / -1; }
+  .project > .tags { margin-bottom: 0.25rem; }
+  .project details { margin-top: auto; padding-top: 1rem; }
+  .project:hover { box-shadow: var(--glow); }
+  .project-label { margin: 0 0 0.5rem; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--sage); }
+  .project h4 { font-size: 1.2rem; color: var(--ink); line-height: 1.3; }
+  .project-team { margin: 0.3rem 0 0.8rem; color: var(--subtle); font-size: 0.85rem; }
+  .project-summary { margin: 0 0 1rem; color: var(--text); }
+  .figures { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .figures li { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+  .figures li::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ochre); margin-right: 0.5rem; vertical-align: middle; }
+  summary { cursor: pointer; list-style: none; display: inline-block; font-weight: 600; font-size: 0.9rem; color: var(--sage-deep); border-bottom: 1px solid var(--ochre); }
+  summary::-webkit-details-marker { display: none; }
+  summary .less, details[open] summary .more { display: none; }
+  details[open] summary .less { display: inline; }
+  .project-details { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .project-details h5 { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--subtle); margin: 0 0 0.35rem; }
+  .project-details p, .project-details ul { margin: 0 0 1rem; font-size: 0.93rem; }
+  .project-details ul { padding-left: 1.1rem; }
+  .project-link { align-self: flex-start; margin-top: 0.75rem; font-size: 0.9rem; font-weight: 600; }
+
+  /* Publication */
+  .paper { background: rgb(255 255 255 / 0.04); border: 1px solid rgb(225 183 129 / 0.3); border-radius: var(--radius); padding: 2rem 2.25rem; max-width: 52rem; }
+  .paper-venue { margin: 0 0 0.75rem; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ochre); }
+  .paper h3 { font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.3; }
+  .paper-authors { margin: 0.9rem 0 0; color: var(--sage-mist-small); }
+  .paper-link { display: inline-block; margin-top: 1.25rem; color: var(--paper); font-weight: 600; }
+
+  /* Expériences */
+  .jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .job { background: var(--paper); border-radius: var(--radius); padding: 1.6rem 1.75rem; box-shadow: var(--shadow); transition: transform 250ms var(--ease), box-shadow 250ms var(--ease); }
+  .job:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+  .job-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .job h3 { font-size: 1.2rem; color: var(--ink); }
+  .pill { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--sage-deep); background: var(--chip-light); padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+  .company { margin: 0.25rem 0 0.75rem; color: var(--sage); font-weight: 600; font-size: 0.95rem; }
+  .job-summary { margin: 0 0 0.75rem; color: var(--muted); }
+  .points { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--text); }
+  .points li + li { margin-top: 0.3rem; }
+
+  /* Contact */
+  .contact { color: var(--paper); padding: 6rem 0; }
+  .contact h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.02em; }
+  .contact p { color: var(--sage-mist-small); margin: 0.75rem 0 2rem; font-size: 1.05rem; }
+  .footer { background: var(--sage-dark); color: var(--sage-mist-small); font-size: 0.8rem; padding: 1.25rem 0; }
+
+  /* Motion */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid, .parcours-grid { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 7rem 0 4rem; }
+    .block { padding: 4.5rem 0; }
+  }
+
+  @media (max-width: 520px) {
+    .nav-mark { display: none; }
+    .bento { grid-template-columns: 1fr; }
+    .job, .project { padding: 1.25rem; }
+    .projects { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Inter:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --sage: #596d69;
+    --sage-deep: #4d605c;
+    --sage-dark: #34433f;
+    --ochre: #e1b781;
+    --sage-mist: #e3e7e1;
+    --sage-mist-small: #eef1ec;
+    --ink: #1c2234;
+    --text: #2b2b2b;
+    --muted: #666666;
+    --subtle: #888888;
+    --faint: #999999;
+    --rule: #dddddd;
+    --paper: #ffffff;
+    --paper-warm: #faf8f4;
+    --chip-light: #eef1ec;
+
+    --radius: 14px;
+    --shadow: 0 1px 2px rgb(28 34 52 / 0.05), 0 4px 14px rgb(28 34 52 / 0.06);
+    --shadow-lift: 0 2px 4px rgb(28 34 52 / 0.06), 0 14px 32px rgb(28 34 52 / 0.12);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --glow: 0 0 0 1px rgb(225 183 129 / 0.55), 0 0 28px rgb(225 183 129 / 0.18), 0 14px 32px rgb(28 34 52 / 0.1);
+  }
+
+  section {
+    scroll-margin-top: 5rem;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--ochre);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-thickness 150ms;
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  /* Ochre alone is too faint on white, so the sage outline carries the contrast */
+  :focus-visible {
+    outline: 2px solid var(--ochre);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--sage);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
