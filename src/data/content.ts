@@ -13,6 +13,11 @@ export const links = {
   cv: '/cv/CV_Gracia_HANITRINIAINA.pdf',
 };
 
+// Unsplash photos used on the site, credited in the footer
+export const photoCredits = [
+  { label: 'Allée des Baobabs', author: 'Yasmine Arfaoui', url: 'https://unsplash.com/photos/avenue-of-the-baobabs-madagascar-during-day-G40jEUyEsEk' },
+];
+
 export const intro = {
   pitch: 'Je suis Gracia, étudiant en MSc Big Data à Epitech Rennes. Développeur full-stack, avec plus d’un an en poste sur une solution SaaS RH et paie, je me spécialise aujourd’hui dans la data.',
   whyData: [
