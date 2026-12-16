@@ -15,7 +15,7 @@ const { title } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Inter:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -30,6 +30,7 @@ const { title } = Astro.props;
     --sage-deep: #4d605c;
     --sage-dark: #34433f;
     --ochre: #e1b781;
+    --ochre-deep: #9a6a2e;
     --sage-mist: #e3e7e1;
     --sage-mist-small: #eef1ec;
     --ink: #1c2234;
@@ -42,7 +43,7 @@ const { title } = Astro.props;
     --paper-warm: #faf8f4;
     --chip-light: #eef1ec;
 
-    --radius: 14px;
+    --radius: 8px;
     --shadow: 0 1px 2px rgb(28 34 52 / 0.05), 0 4px 14px rgb(28 34 52 / 0.06);
     --shadow-lift: 0 2px 4px rgb(28 34 52 / 0.06), 0 14px 32px rgb(28 34 52 / 0.12);
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -50,7 +51,6 @@ const { title } = Astro.props;
 
   html {
     scroll-behavior: smooth;
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
     --glow: 0 0 0 1px rgb(225 183 129 / 0.55), 0 0 28px rgb(225 183 129 / 0.18), 0 14px 32px rgb(28 34 52 / 0.1);
   }
 
@@ -67,16 +67,16 @@ const { title } = Astro.props;
   body {
     margin: 0;
     /* Page-long vertical gradient: white at the top, deepening sage towards the bottom */
-    background: linear-gradient(180deg, #ffffff 0%, #f4f6f2 25%, #e6ece7 55%, #cdd8d2 80%, #a9b9b2 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #eef2ee 15%, #d9e2dc 40%, #b9c8c0 65%, #8fa39b 85%, #6f8580 100%);
     color: var(--text);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
     line-height: 1.6;
   }
 
   h1,
   h2,
   h3 {
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: inherit;
     font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.2;

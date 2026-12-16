@@ -1,9 +1,16 @@
 // Site content, from Gracia's CVs, content brief and GitHub READMEs (rules: French, masculine, factual, nothing invented, no phone number)
+// Project images: real figures from the projects; the placeholder-* ones are Unsplash stand-ins to replace or remove
+import imgCyclone from '../assets/projets/cyclone.png';
+import imgShapLime from '../assets/projets/shap-lime.png';
+import imgToxicite from '../assets/projets/toxicite.png';
+import imgFpGrowth from '../assets/projets/placeholder-fp-growth.jpg';
+import imgSpotify from '../assets/projets/spotify.png';
+import imgAstar from '../assets/projets/astar.png';
 
 export interface Education { degree: string; school: string; dates: string; note?: string; }
 export interface Experience { role: string; company: string; place: string; dates: string; summary?: string; points: string[]; stack: string[]; }
 export interface SkillGroup { name: string; items: string[]; }
-export interface Project { title: string; label: string; team: string; summary: string; keyFigures?: string[]; context?: string; approach?: string; features?: string[]; results?: string[]; limits?: string; role?: string; tools: string[]; url?: string; }
+export interface Project { title: string; image?: ImageMetadata; label: string; team: string; summary: string; keyFigures?: string[]; context?: string; approach?: string; features?: string[]; results?: string[]; limits?: string; role?: string; tools: string[]; url?: string; }
 export interface ProjectGroup { name: string; subtitle: string; projects: Project[]; }
 
 export const links = {
@@ -16,22 +23,22 @@ export const links = {
 // Unsplash photos used on the site, credited in the footer
 export const photoCredits = [
   { label: 'Allée des Baobabs', author: 'Yasmine Arfaoui', url: 'https://unsplash.com/photos/avenue-of-the-baobabs-madagascar-during-day-G40jEUyEsEk' },
+  { label: 'Route vers la montagne', author: 'Marcelo Delgado', url: 'https://unsplash.com/photos/an-empty-road-with-a-mountain-in-the-background-O0-8w-YWbnY' },
+  { label: 'Arbre dans les herbes', author: 'iAko Randrianarivelo', url: 'https://unsplash.com/photos/brown-grass-field-with-green-tree-under-blue-sky-during-daytime-Bh7zPvlC0dc' },
+  { label: 'Champ vert', author: 'Graphic Node', url: 'https://unsplash.com/photos/green-field-VQdgOEC6Tgc' },
 ];
 
 export const intro = {
-  pitch: 'Je suis Gracia, étudiant en MSc Big Data à Epitech Rennes. Développeur full-stack, avec plus d’un an en poste sur une solution SaaS RH et paie, je me spécialise aujourd’hui dans la data.',
-  whyData: [
-    'Pendant mes projets de master en IA, j’ai constaté que l’essentiel du temps part dans la collecte, le nettoyage et la mise en forme des données, bien plus que dans le modèle. Un modèle ne vaut que ce qu’on lui donne, et c’est cette partie, la construction de la donnée, que je veux apprendre à maîtriser.',
-    'Mon projet de classification de messages toxiques m’a particulièrement marqué. Le modèle s’est amélioré quand j’ai combiné plusieurs sources de données et que je les ai rendues exploitables.',
-  ],
+  status: 'À la recherche d’un stage en data ou en développement',
+  pitch: 'Je suis Gracia. J’ai fait du développement full-stack, puis de l’intelligence artificielle et du machine learning. Je suis aujourd’hui en master Big Data à Epitech Rennes, avec l’ambition d’avoir la main sur toute la chaîne, du développement aux modèles.',
 };
 
 // Chronological order
 export const education: Education[] = [
   { degree: 'Licence Informatique · Web et Design', school: 'IT University, Madagascar', dates: '2016 à 2020' },
-  { degree: 'MSc BIHAR (Big Data Intelligence for Human Augmented Reality)', school: 'ESTIA, France', dates: 'Mars 2021 à janv. 2023' },
-  { degree: 'MSc Intelligence Artificielle et Machine Learning', school: 'University of Technology Mauritius (UTM)', dates: 'Avr. 2025 à août 2026', note: 'Diplômé, niveau M2.' },
-  { degree: 'MSc Big Data', school: 'Epitech Rennes', dates: 'Depuis oct. 2026', note: 'En cours.' },
+  { degree: 'MSc BIHAR (Big Data Intelligence for Human Augmented Reality)', school: 'ESTIA, France', dates: '2021 à 2023' },
+  { degree: 'MSc Intelligence Artificielle et Machine Learning', school: 'University of Technology Mauritius (UTM)', dates: '2025 à 2026' },
+  { degree: 'MSc Big Data', school: 'Epitech Rennes', dates: 'Depuis 2026', note: 'En cours.' },
 ];
 
 export const skills: SkillGroup[] = [
@@ -50,7 +57,7 @@ export const projectGroups: ProjectGroup[] = [
     name: 'IA et Machine Learning', subtitle: 'Projets du MSc Intelligence Artificielle et Machine Learning, University of Technology Mauritius.',
     projects: [
       {
-        title: 'Estimation de la vitesse du vent des cyclones par images satellite', label: 'Vision par ordinateur', team: 'Binôme',
+        image: imgCyclone, title: 'Estimation de la vitesse du vent des cyclones par images satellite', label: 'Vision par ordinateur', team: 'Binôme',
         summary: 'Un modèle de vision qui estime la vitesse maximale du vent d’un cyclone à partir d’une seule image satellite, pour l’alerte précoce dans l’océan Indien.',
         keyFigures: ['MAE 5,47 nœuds', 'Pearson 0,94', '55 ms par image'],
         context: 'Madagascar et les îles voisines sont régulièrement touchées par des cyclones, et dans les zones peu équipées l’intensité est estimée trop lentement pour l’alerte précoce. Le modèle estime le vent maximal, en nœuds, à partir d’une seule image satellite à quatre canaux.',
@@ -61,7 +68,7 @@ export const projectGroups: ProjectGroup[] = [
         tools: ['PyTorch', 'h5py / HDF5', 'pandas', 'matplotlib', 'Google Colab'],
       },
       {
-        title: 'SHAP contre LIME pour la détection d’intrusion', label: 'Mémoire de master · Article IEEE', team: 'Individuel',
+        image: imgShapLime, title: 'SHAP contre LIME pour la détection d’intrusion', label: 'Mémoire de master · Article IEEE', team: 'Individuel',
         summary: 'Comparaison de deux méthodes d’explication sur des modèles de détection d’intrusion, puis test de leurs explications sur du trafic réseau rejoué.',
         keyFigures: ['2,8 M de flux réseau', 'Accepté à NMITCON 2026'],
         context: 'Les systèmes de détection d’intrusion à base de machine learning sont des boîtes noires, et SHAP et LIME, deux méthodes d’explication, sont rarement comparés dans les mêmes conditions.',
@@ -71,40 +78,40 @@ export const projectGroups: ProjectGroup[] = [
         tools: ['Python', 'scikit-learn', 'shap', 'lime', 'Tcpreplay', 'Wireshark', 'CICFlowMeter', 'LaTeX'],
       },
       {
-        title: 'Classification de messages toxiques dans les jeux en ligne', label: 'NLP', team: 'Binôme',
+        image: imgToxicite, title: 'Classification de messages toxiques dans les jeux en ligne', label: 'NLP', team: 'Binôme',
         summary: 'Classer des messages de chat de Dota 2 selon leur niveau de toxicité, en combinant trois jeux de données pour en tirer assez d’exemples.',
         keyFigures: ['41 700 messages', 'F1 macro 0,79'],
-        context: 'Classer des messages de chat de Dota 2 en trois niveaux, propre, toxicité modérée ou forte. Un sujet choisi en tant que joueur.',
+        context: 'Trois niveaux de classement : propre, toxicité modérée ou forte. Un sujet choisi en tant que joueur.',
         approach: 'Environ 41 700 messages issus de trois jeux de données combinés, le premier comptant beaucoup moins de lignes que prévu. Référence TF-IDF et régression logistique, puis DistilBERT affiné, avec pondération des classes (environ 77 % de messages propres).',
         results: ['F1 macro d’environ 0,75 avec TF-IDF et régression logistique', 'F1 macro d’environ 0,79 avec DistilBERT'],
         role: 'Toute l’implémentation technique (code, entraînement, évaluation) et la section méthodologie.',
         tools: ['Python', 'pandas', 'scikit-learn', 'PyTorch', 'Hugging Face Transformers'],
       },
       {
-        title: 'Règles d’association avec Spark, FP-Growth contre Apriori', label: 'Big Data', team: 'Binôme',
+        image: imgFpGrowth, title: 'Règles d’association avec Spark, FP-Growth contre Apriori', label: 'Big Data', team: 'Binôme',
         summary: 'Trouver quels produits s’achètent ensemble à partir de transactions e-commerce, avec FP-Growth sur Spark et un stockage HDFS.',
         keyFigures: ['18 319 transactions', '2 155 règles en 39 s'],
-        context: 'Trouver quels produits s’achètent ensemble à partir de transactions e-commerce, et comparer FP-Growth et Apriori dans un environnement distribué Hadoop et PySpark. FP-Growth était ma partie.',
+        context: 'Comparaison de FP-Growth et Apriori dans un environnement distribué Hadoop et PySpark. FP-Growth était ma partie.',
         approach: 'Données brutes dans HDFS, nettoyage (factures annulées, quantités et prix invalides, paniers de moins de deux articles), sortie en Parquet, puis FP-Growth de Spark MLlib sur 18 319 transactions.',
         results: ['2 405 itemsets fréquents et 2 155 règles en environ 39 secondes', 'Des articles d’une même famille achetés ensemble avec 92 à 95 % de confiance'],
         role: 'Contrat de données, ingestion et stockage HDFS, nettoyage, profilage, entraînement FP-Growth, mesures de performance et exploration des règles.',
         tools: ['PySpark', 'Spark SQL', 'HDFS', 'Parquet', 'Jupyter'],
       },
       {
-        title: 'Clustering de morceaux Spotify', label: 'Apprentissage non supervisé', team: 'Individuel, 8 jours',
+        image: imgSpotify, title: 'Clustering de morceaux Spotify', label: 'Apprentissage non supervisé', team: 'Individuel, 8 jours',
         summary: 'Regrouper environ 90 000 morceaux en catégories à partir des seules caractéristiques audio, et comparer trois algorithmes de clustering.',
         keyFigures: ['89 741 morceaux', '3 algorithmes comparés'],
-        context: 'Regrouper environ 90 000 morceaux en catégories musicales cohérentes à partir des seules caractéristiques audio, sans utiliser les genres, et identifier le meilleur algorithme.',
+        context: 'Les genres sont mis de côté pendant le clustering et servent seulement à valider les groupes obtenus. L’objectif est d’identifier l’algorithme le plus adapté.',
         approach: 'K-Means, classification hiérarchique et DBSCAN sur 15 variables standardisées, visualisés par ACP et t-SNE, et comparés par silhouette, Davies-Bouldin, Calinski-Harabasz et temps d’exécution.',
         results: ['K-Means avec k=3 en tête (silhouette 0,196, calcul en 0,5 s), devant le hiérarchique (0,150) et DBSCAN (0,034)', 'Les caractéristiques musicales forment plutôt un continuum que des groupes nets, d’où une silhouette faible'],
         role: 'Choix du sujet et des données, exécution et analyse, choix de k=3, validation avec les vrais genres, rapport et présentation. Une partie du code a été écrite avec des outils d’IA, que j’ai dirigés, vérifiés et débogués.',
         tools: ['Python', 'pandas', 'scikit-learn', 'scipy', 'seaborn'],
       },
       {
-        title: 'Planification multi-agents, A* contre A* coopératif', label: 'Recherche heuristique', team: 'Binôme',
-        summary: 'Sept agents sur une grille partagée, et une question. L’A* coopératif évite-t-il les collisions sans ralentir la flotte ?',
+        image: imgAstar, title: 'Planification multi-agents, A* contre A* coopératif', label: 'Recherche heuristique', team: 'Binôme',
+        summary: 'Comparer l’A* indépendant et l’A* coopératif avec sept agents sur une grille partagée, pour voir si le second évite les collisions sans ralentir la flotte.',
         keyFigures: ['0 collision contre 4', 'Même durée totale'],
-        context: 'Sept agents partagent une grille de 30 par 30 et doivent atteindre leur but sans collision. La question posée est de savoir si l’A* coopératif, qui planifie dans l’espace et le temps, réduit les collisions sans ralentir la flotte.',
+        context: 'Sept agents partagent une grille de 30 par 30 et doivent atteindre leur but sans collision. L’A* coopératif planifie dans l’espace et le temps, en réservant les cases occupées à chaque pas.',
         approach: 'A* indépendant en référence contre A* coopératif avec table de réservation, priorités fixes, détection des échanges de places et réservation des buts, avec une visualisation en temps réel.',
         results: ['0 collision contre 4 pour l’A* indépendant', 'Même durée totale (54 pas), avec 210 pas cumulés contre 216', 'Mesuré sur un seul scénario'],
         role: 'Tout le code et les simulations, l’architecture, le débogage et la présentation. Une grande partie du code a été produite avec des outils d’IA, que j’ai dirigés, compris, débogués et complétés.',
@@ -113,7 +120,7 @@ export const projectGroups: ProjectGroup[] = [
     ],
   },
   {
-    name: 'Développement', subtitle: 'Projets de développement réalisés en solo à IT University, Madagascar.',
+    name: 'Développement', subtitle: 'Projets de développement réalisés à IT University, Madagascar.',
     projects: [
       {
         title: 'ClinicFront', label: 'Application web', team: 'Individuel', url: 'https://github.com/El-Tiana/clinicFront',
@@ -143,6 +150,7 @@ export const publication = {
   title: 'A Comparative Evaluation of SHAP and LIME for Explainable Machine Learning-Based Intrusion Detection',
   status: 'Accepté à NMITCON 2026 (IEEE, Bengaluru)',
   url: 'https://ieeexplore.ieee.org/document/11754383',
+  summary: 'Les systèmes de détection d’intrusion à base de machine learning restent difficiles à interpréter. L’article compare SHAP et LIME sur un Random Forest et un autoencodeur entraînés sur CICIDS2017 : accord des classements, temps de calcul et stabilité. Aucune des deux méthodes n’est meilleure partout. Sur du trafic réseau rejoué, les prédictions s’effondrent alors que les explications restent presque identiques : une explication stable ne garantit donc pas que le modèle fonctionne encore.',
 };
 
 // Most recent first
@@ -150,7 +158,7 @@ export const experience: Experience[] = [
   {
     role: 'Développeur Full-Stack', company: 'Sezwan Technologies', place: 'Maurice', dates: 'Août 2025 à oct. 2026',
     summary: 'Démarré en stage, devenu un poste à temps plein de plus d’un an.',
-    points: ['Développement et maintenance d’Easypay, solution SaaS RH et paie multi-tenant utilisée par plusieurs entreprises (automatisation des salaires, gestion des employés, conformité NPF/CSG).', 'Implémentation de fonctionnalités front-end et back-end à partir des demandes clients.', 'Participation en équipe à la migration d’Easypay d’une architecture ASP.NET legacy vers des microservices .NET Core, avec le découpage du monolithe en modules indépendants, l’individualisation des connexions aux bases de données et la séparation du code en contrôleurs et services par domaine.'],
+    points: ['Participation au développement et maintenance d’Easypay, solution SaaS RH et paie multi-tenant utilisée par plusieurs entreprises (automatisation des salaires, gestion des employés, conformité NPF/CSG).', 'Implémentation de fonctionnalités front-end et back-end à partir des demandes clients.', 'Participation en équipe à la migration d’Easypay d’une architecture ASP.NET legacy vers des microservices .NET Core, avec le découpage du monolithe en modules indépendants, l’individualisation des connexions aux bases de données et la séparation du code en contrôleurs et services par domaine.'],
     stack: ['.NET', 'C#', 'JavaScript', 'SQL Server', 'HTML/CSS'],
   },
   {
