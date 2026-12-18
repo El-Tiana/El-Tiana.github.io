@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import heroPhoto from '../assets/hero-baobabs.jpg';
 import roadPhoto from '../assets/parcours-route.jpg';
 import treePhoto from '../assets/competences-arbre.jpg';
-import avatarPhoto from '../assets/avatar-placeholder.jpg';
+import avatarPhoto from '../assets/avatar.jpg';
 import fieldPhoto from '../assets/contact-champ.jpg';
 import { links, intro, education, skills, projectGroups, publication, experience, photoCredits } from '../data/content';
 ---
@@ -12,7 +12,7 @@ import { links, intro, education, skills, projectGroups, publication, experience
 <Layout title="El-Tiana Gracia Hanitriniaina | Portfolio">
   <header class="nav">
     <a class="nav-mark" href="#top">Gracia</a>
-    <nav>
+    <nav id="nav-menu">
       <span class="nav-indicator" aria-hidden="true"></span>
       <a href="#projets">Projets</a>
       <a href="#publication">Publication</a>
@@ -21,6 +21,13 @@ import { links, intro, education, skills, projectGroups, publication, experience
       <a href="#competences">Compétences</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="nav-cv" href={links.cv} download title="Télécharger le CV" aria-label="Télécharger le CV">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+    </a>
+    <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+      <svg class="icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
   </header>
 
   <section class="hero" id="top">
@@ -28,10 +35,12 @@ import { links, intro, education, skills, projectGroups, publication, experience
     <div class="wrap">
       <div class="hero-text">
         <div class="hero-badge">
-          <Picture src={avatarPhoto} alt="" widths={[96, 192]} sizes="96px" formats={['avif', 'webp']} class="avatar" />
+          <span class="avatar"><img src={avatarPhoto.src} width={avatarPhoto.width} height={avatarPhoto.height} alt="" /></span>
           <span class="status"><span class="status-dot"></span>{intro.status}</span>
         </div>
         <h1 class="hero-name">El-Tiana Gracia<br />Hanitriniaina</h1>
+        <p class="hero-role">{intro.role}</p>
+        <p class="hero-tagline">{intro.tagline}</p>
         <p class="hero-intro">{intro.pitch}</p>
         <p class="hero-meta">Rennes, France</p>
         <div class="actions">
@@ -77,6 +86,16 @@ import { links, intro, education, skills, projectGroups, publication, experience
                       {p.limits && <><h5>Limites</h5><p>{p.limits}</p></>}
                       {p.role && <><h5>Ma part</h5><p>{p.role}</p></>}
                     </div>
+                    {p.figures && (
+                      <div class="details-figures">
+                        {p.figures.map((f) => (
+                          <a class="figure" href={f.src.src} data-caption={f.caption}>
+                            <Picture src={f.src} alt={f.caption} widths={[240, 480]} sizes="220px" formats={['avif', 'webp']} />
+                            <span>{f.caption}</span>
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </template>
                   <button type="button" class="project-more" aria-expanded="false"><span class="more">Afficher plus</span><span class="less">Afficher moins</span></button>
                   {p.url && <a class="project-link" href={p.url} target="_blank" rel="noopener">Voir sur GitHub</a>}
@@ -180,6 +199,7 @@ import { links, intro, education, skills, projectGroups, publication, experience
       </div>
     </section>
   </main>
+  <dialog class="lightbox"><button type="button" class="lightbox-close" aria-label="Fermer">×</button><img alt="" /><p class="lightbox-caption"></p></dialog>
 
   <footer class="footer">
     <div class="wrap">
@@ -219,6 +239,15 @@ import { links, intro, education, skills, projectGroups, publication, experience
     setActive(current);
   }
 
+  // Burger menu (small screens only): a link click, a click outside or Escape closes it
+  const header = nav.parentElement!;
+  const burger = header.querySelector<HTMLButtonElement>('.nav-burger')!;
+  const setMenu = (open: boolean) => { header.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', String(open)); };
+  burger.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+  links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', (e) => { if (!header.contains(e.target as Node)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
   let ticking = false;
   window.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); }, { passive: true });
   window.addEventListener('resize', () => { const link = active; active = null; setActive(link); });
@@ -236,7 +265,8 @@ import { links, intro, education, skills, projectGroups, publication, experience
     const title = panel.querySelector('h4')!;
     const body = panel.querySelector<HTMLElement>('.panel-body')!;
     let active: HTMLElement | null = null;
-    let busy = false;
+    let animation: Animation | null = null;
+    let version = 0;
 
     // Carousel: arrows and edge fades only show when there is something to scroll to on that side
     function updateArrows() {
@@ -267,26 +297,43 @@ import { links, intro, education, skills, projectGroups, publication, experience
     }
 
     // Detail panel: absent until the first click, then its content is swapped in place when another card is picked
+    // A new click interrupts the running animation (from its current height) instead of being ignored; only the latest click finishes its work
     async function show(card: HTMLElement | null) {
       const from = panel.hidden ? 0 : panel.offsetHeight;
+      animation?.cancel();
+      const current = ++version;
       setActive(card);
       if (!card) {
-        await slide(panel, from, 0)?.finished;
-        panel.hidden = true;
+        animation = slide(panel, from, 0);
+        await animation?.finished.catch(() => {});
+        if (current === version) panel.hidden = true;
         return;
       }
       title.textContent = card.querySelector('h4')!.textContent;
       body.replaceChildren(card.querySelector('template')!.content.cloneNode(true));
       panel.hidden = false;
       fadeIn(panel.querySelector<HTMLElement>('.panel-inner')!);
-      await slide(panel, from, panel.offsetHeight)?.finished;
-      panel.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      animation = slide(panel, from, panel.offsetHeight);
+      await animation?.finished.catch(() => {});
+      if (current === version) panel.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     }
-    // Ignores clicks while the panel is animating, so fast double clicks can't leave it half open
-    const run = async (card: HTMLElement | null) => { if (busy) return; busy = true; await show(card); busy = false; };
-    group.querySelectorAll<HTMLElement>('.project').forEach((card) => card.querySelector('.project-more')!.addEventListener('click', () => run(card === active ? null : card)));
-    panel.querySelector('.panel-close')!.addEventListener('click', () => run(null));
+    group.querySelectorAll<HTMLElement>('.project').forEach((card) => card.querySelector('.project-more')!.addEventListener('click', () => show(card === active ? null : card)));
+    panel.querySelector('.panel-close')!.addEventListener('click', () => show(null));
   });
+
+  // Lightbox: a figure thumbnail opens the full image over the page; a click anywhere but on the image (or Escape) closes it
+  const lightbox = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const lightboxImg = lightbox.querySelector('img')!;
+  const lightboxCaption = lightbox.querySelector('.lightbox-caption')!;
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.figure');
+    if (!link) return;
+    e.preventDefault();
+    lightboxImg.src = link.href;
+    lightboxImg.alt = lightboxCaption.textContent = link.dataset.caption!;
+    lightbox.showModal();
+  });
+  lightbox.addEventListener('click', (e) => { if (e.target !== lightboxImg) lightbox.close(); });
 
   // Publication "Afficher plus": animates the height of <details> instead of letting it snap open or shut
   document.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => {
@@ -322,6 +369,13 @@ import { links, intro, education, skills, projectGroups, publication, experience
   .nav nav a[aria-current] { color: var(--paper); }
   /* Pill that slides under the link of the section currently on screen (moved by the script below) */
   .nav-indicator { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 6px; background: rgb(225 183 129 / 0.2); box-shadow: inset 0 0 0 1px rgb(225 183 129 / 0.55); opacity: 0; transition: transform 350ms var(--ease), width 350ms var(--ease), opacity 200ms; }
+  /* CV download, always at hand at the right end of the bar */
+  .nav nav { margin-left: auto; }
+  .nav-cv { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-left: -0.75rem; border-radius: 6px; color: var(--ochre) !important; background: rgb(225 183 129 / 0.15); box-shadow: inset 0 0 0 1px rgb(225 183 129 / 0.55); transition: background-color 150ms, color 150ms; }
+  .nav-cv:hover { background: var(--ochre); color: var(--ink) !important; }
+  .nav-burger { display: none; flex: none; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 6px; background: none; color: var(--paper); cursor: pointer; }
+  .nav-burger .icon-close, .nav-burger[aria-expanded='true'] .icon-open { display: none; }
+  .nav-burger[aria-expanded='true'] .icon-close { display: block; }
   .nav-mark { font-weight: 700; font-size: 1.05rem !important; color: var(--paper) !important; }
 
   /* Hero: full-bleed photo under a sage veil, darker on the text side */
@@ -333,7 +387,9 @@ import { links, intro, education, skills, projectGroups, publication, experience
   .hero-text { max-width: 40rem; }
   /* Avatar (initial until the real photo comes) and the "looking for an internship" pill, side by side above the name */
   .hero-badge { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
-  .hero-badge :global(.avatar) { flex: none; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--sage-deep); box-shadow: 0 0 0 3px rgb(225 183 129 / 0.7); }
+  /* The photo is zoomed on the face at display time only, the file itself stays untouched */
+  .avatar { flex: none; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: var(--sage-deep); box-shadow: 0 0 0 3px rgb(225 183 129 / 0.7); }
+  .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.5); transform-origin: 49% 30%; }
   /* "Online" green on purpose: the only color outside the palette, so the pill catches the eye */
   .status { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.35rem 0.9rem; border-radius: 6px; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(49 208 110 / 0.7); font-size: 0.85rem; color: var(--paper); }
   .status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: #31d06e; }
@@ -347,7 +403,9 @@ import { links, intro, education, skills, projectGroups, publication, experience
   .hero-text > :nth-child(5) { animation-delay: 240ms; }
   .hero-text > :nth-child(6) { animation-delay: 300ms; }
   .hero-name { font-size: clamp(2.4rem, 5.5vw, 4.2rem); letter-spacing: -0.02em; line-height: 1.05; }
-  .hero-intro { font-size: 1.15rem; color: var(--paper); margin: 1.5rem 0 0.75rem; }
+  .hero-role { margin: 0.9rem 0 0; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; color: var(--ochre); }
+  .hero-tagline { margin: 1.5rem 0 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.3; color: var(--paper); }
+  .hero-intro { font-size: 1.1rem; color: var(--sage-mist-small); margin: 0.75rem 0 0.75rem; max-width: 60ch; }
   .socials { display: flex; gap: 1.25rem; margin-top: 1.5rem; font-size: 0.9rem; }
   .socials a { color: var(--paper); }
 
@@ -438,6 +496,21 @@ import { links, intro, education, skills, projectGroups, publication, experience
   .panel-body h5 { font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--subtle); margin: 0 0 0.35rem; }
   .panel-body p, .panel-body ul { margin: 0 0 1.1rem; font-size: 0.95rem; }
   .panel-body ul { padding-left: 1.1rem; }
+  /* Figures: small thumbnails under the text, a click opens them full size in the lightbox */
+  .details-figures { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin: 0.25rem 0 1.5rem; }
+  .figure { width: 220px; color: var(--muted); font-size: 0.82rem; line-height: 1.4; text-decoration: none; cursor: zoom-in; }
+  .figure :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.35rem; margin-bottom: 0.45rem; transition: border-color 150ms; }
+  .figure:hover :global(img) { border-color: var(--ochre); }
+  .figure:hover { color: var(--ink); }
+  .lightbox { max-width: min(1200px, 94vw); max-height: 94vh; padding: 2.5rem 1.25rem 1rem; border: 0; border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-lift); }
+  .lightbox[open] { animation: lightbox-in 220ms var(--ease); }
+  .lightbox::backdrop { background: rgb(28 34 52 / 0.75); }
+  .lightbox img { display: block; max-width: 100%; max-height: calc(94vh - 10rem); margin: 0 auto; }
+  .lightbox-caption { margin: 0.75rem auto 0; max-width: 70ch; color: var(--muted); font-size: 0.9rem; text-align: center; }
+  .lightbox-close { position: absolute; top: 0.35rem; right: 0.75rem; border: 0; background: none; font: inherit; font-size: 1.8rem; line-height: 1; color: var(--ink); cursor: pointer; }
+  .lightbox-close:hover { color: var(--ochre-deep); }
+  :global(html:has(.lightbox[open])) { overflow: hidden; }
+  @keyframes lightbox-in { from { opacity: 0; transform: scale(0.96); } }
   summary { cursor: pointer; list-style: none; display: inline-block; font-weight: 600; font-size: 0.9rem; color: var(--ochre-deep); transition: color 150ms; }
   summary:hover { color: var(--ink); }
   summary::-webkit-details-marker { display: none; }
@@ -489,6 +562,18 @@ import { links, intro, education, skills, projectGroups, publication, experience
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 
+  /* Small screens: the section links move into a dropdown under the bar, opened by the burger button */
+  @media (max-width: 760px) {
+    .nav-burger { display: grid; }
+    .nav-cv { margin-left: auto; }
+    .nav.menu-open { background: var(--sage-dark); }
+    .nav nav { position: absolute; top: calc(100% + 0.5rem); left: 0; right: 0; margin: 0; flex-direction: column; gap: 0.15rem; padding: 0.6rem; border-radius: 12px; background: var(--sage-dark); box-shadow: 0 10px 30px rgb(28 34 52 / 0.3); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 200ms, transform 200ms var(--ease), visibility 200ms; }
+    .nav.menu-open nav { opacity: 1; visibility: visible; transform: none; }
+    .nav nav a { padding: 0.75rem 1rem; font-size: 0.95rem; }
+    .nav nav a[aria-current] { color: var(--ochre); background: rgb(225 183 129 / 0.12); }
+    .nav-indicator { display: none; }
+  }
+
   @media (max-width: 860px) {
     .panel-body { grid-template-columns: 1fr; }
     .projects { grid-auto-columns: calc((100% - 1.25rem - var(--peek)) / 2); }
@@ -504,7 +589,6 @@ import { links, intro, education, skills, projectGroups, publication, experience
   }
 
   @media (max-width: 520px) {
-    .nav-mark { display: none; }
     .bento { grid-template-columns: 1fr; }
     .job, .project { padding: 1.25rem; }
     .project :global(.project-thumb) { width: calc(100% + 2.5rem); margin: -1.25rem -1.25rem 1rem; }

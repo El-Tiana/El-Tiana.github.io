@@ -1,16 +1,33 @@
 // Site content, from Gracia's CVs, content brief and GitHub READMEs (rules: French, masculine, factual, nothing invented, no phone number)
-// Project images: real figures from the projects; the placeholder-* ones are Unsplash stand-ins to replace or remove
+// Project images: real figures and screenshots from the projects
 import imgCyclone from '../assets/projets/cyclone.png';
 import imgShapLime from '../assets/projets/shap-lime.png';
 import imgToxicite from '../assets/projets/toxicite.png';
-import imgFpGrowth from '../assets/projets/placeholder-fp-growth.jpg';
+import imgFpGrowth from '../assets/projets/fp-growth.png';
 import imgSpotify from '../assets/projets/spotify.png';
 import imgAstar from '../assets/projets/astar.png';
+import figCycloneSamples from '../assets/projets/figures/cyclone-samples.jpg';
+import figCycloneEval from '../assets/projets/figures/cyclone-evaluation.png';
+import figCycloneTraining from '../assets/projets/figures/cyclone-training.png';
+import figShapPipeline from '../assets/projets/figures/shap-pipeline.png';
+import figShapLimeImportance from '../assets/projets/figures/shap-lime-importance.png';
+import figShapRanking from '../assets/projets/figures/shap-ranking-replay.png';
+import figToxTsne from '../assets/projets/figures/toxicite-tsne.png';
+import figToxMetrics from '../assets/projets/figures/toxicite-metrics.png';
+import figToxConfusion from '../assets/projets/figures/toxicite-confusion.png';
+import figFpTopItems from '../assets/projets/figures/fp-growth-top-items.png';
+import figFpTime from '../assets/projets/figures/fp-growth-time.png';
+import figSpotifyTsne from '../assets/projets/figures/spotify-tsne.png';
+import figSpotifySilhouette from '../assets/projets/figures/spotify-silhouette.png';
+import figAstarGrid from '../assets/projets/figures/astar-grid.png';
+import figAstarResults from '../assets/projets/figures/astar-results.png';
+import figAstarCompletion from '../assets/projets/figures/astar-completion.png';
 
 export interface Education { degree: string; school: string; dates: string; note?: string; }
 export interface Experience { role: string; company: string; place: string; dates: string; summary?: string; points: string[]; stack: string[]; }
 export interface SkillGroup { name: string; items: string[]; }
-export interface Project { title: string; image?: ImageMetadata; label: string; team: string; summary: string; keyFigures?: string[]; context?: string; approach?: string; features?: string[]; results?: string[]; limits?: string; role?: string; tools: string[]; url?: string; }
+export interface Figure { src: ImageMetadata; caption: string; }
+export interface Project { title: string; image?: ImageMetadata; figures?: Figure[]; label: string; team: string; summary: string; keyFigures?: string[]; context?: string; approach?: string; features?: string[]; results?: string[]; limits?: string; role?: string; tools: string[]; url?: string; }
 export interface ProjectGroup { name: string; subtitle: string; projects: Project[]; }
 
 export const links = {
@@ -30,7 +47,9 @@ export const photoCredits = [
 
 export const intro = {
   status: 'À la recherche d’un stage en data ou en développement',
-  pitch: 'Je suis Gracia. J’ai fait du développement full-stack, puis de l’intelligence artificielle et du machine learning. Je suis aujourd’hui en master Big Data à Epitech Rennes, avec l’ambition d’avoir la main sur toute la chaîne, du développement aux modèles.',
+  role: 'Full-stack · Data & IA · Master Big Data à Epitech Rennes',
+  tagline: 'J’ai un profil full-stack, avec une spécialisation en data et en intelligence artificielle.',
+  pitch: 'Plus d’un an de développement en entreprise et deux masters terminés m’ont amené à Epitech Rennes, où je suis aujourd’hui en master. Mon objectif est de pouvoir gérer toute la chaîne d’un projet, de la donnée aux modèles et aux applications qui les utilisent.',
 };
 
 // Chronological order
@@ -57,7 +76,8 @@ export const projectGroups: ProjectGroup[] = [
     name: 'IA et Machine Learning', subtitle: 'Projets du MSc Intelligence Artificielle et Machine Learning, University of Technology Mauritius.',
     projects: [
       {
-        image: imgCyclone, title: 'Estimation de la vitesse du vent des cyclones par images satellite', label: 'Vision par ordinateur', team: 'Binôme',
+        image: imgCyclone, figures: [{ src: figCycloneSamples, caption: 'Échantillons de cyclones de l’océan Indien, sur les quatre canaux : infrarouge, vapeur d’eau, visible et micro-ondes.' }, { src: figCycloneEval, caption: 'Évaluation sur le jeu de test : prédictions contre vitesses réelles (corrélation 0,94), distribution des erreurs et erreur par catégorie de cyclone.' }, { src: figCycloneTraining, caption: 'Courbes d’entraînement : perte, RMSE et temps par époque.' }],
+        title: 'Estimation de la vitesse du vent des cyclones par images satellite', label: 'Vision par ordinateur', team: 'Binôme',
         summary: 'Un modèle de vision qui estime la vitesse maximale du vent d’un cyclone à partir d’une seule image satellite, pour l’alerte précoce dans l’océan Indien.',
         keyFigures: ['MAE 5,47 nœuds', 'Pearson 0,94', '55 ms par image'],
         context: 'Madagascar et les îles voisines sont régulièrement touchées par des cyclones, et dans les zones peu équipées l’intensité est estimée trop lentement pour l’alerte précoce. Le modèle estime le vent maximal, en nœuds, à partir d’une seule image satellite à quatre canaux.',
@@ -68,7 +88,8 @@ export const projectGroups: ProjectGroup[] = [
         tools: ['PyTorch', 'h5py / HDF5', 'pandas', 'matplotlib', 'Google Colab'],
       },
       {
-        image: imgShapLime, title: 'SHAP contre LIME pour la détection d’intrusion', label: 'Mémoire de master · Article IEEE', team: 'Individuel',
+        image: imgShapLime, figures: [{ src: figShapPipeline, caption: 'Pipeline : CICIDS2017, prétraitement, Random Forest et autoencodeur, explications SHAP et LIME, puis rejeu de trafic.' }, { src: figShapLimeImportance, caption: 'Les 20 variables les plus importantes selon SHAP et selon LIME.' }, { src: figShapRanking, caption: 'Classement SHAP des variables sur l’analyse d’origine et sur les flux rejoués (corrélation de Spearman 0,97).' }],
+        title: 'SHAP contre LIME pour la détection d’intrusion', label: 'Mémoire de master · Article IEEE', team: 'Individuel',
         summary: 'Comparaison de deux méthodes d’explication sur des modèles de détection d’intrusion, puis test de leurs explications sur du trafic réseau rejoué.',
         keyFigures: ['2,8 M de flux réseau', 'Accepté à NMITCON 2026'],
         context: 'Les systèmes de détection d’intrusion à base de machine learning sont des boîtes noires, et SHAP et LIME, deux méthodes d’explication, sont rarement comparés dans les mêmes conditions.',
@@ -78,7 +99,8 @@ export const projectGroups: ProjectGroup[] = [
         tools: ['Python', 'scikit-learn', 'shap', 'lime', 'Tcpreplay', 'Wireshark', 'CICFlowMeter', 'LaTeX'],
       },
       {
-        image: imgToxicite, title: 'Classification de messages toxiques dans les jeux en ligne', label: 'NLP', team: 'Binôme',
+        image: imgToxicite, figures: [{ src: figToxTsne, caption: 'Projection t-SNE des embeddings DistilBERT, colorée par niveau de toxicité.' }, { src: figToxMetrics, caption: 'TF-IDF avec régression logistique contre DistilBERT : accuracy, F1, précision et rappel macro.' }, { src: figToxConfusion, caption: 'Matrices de confusion des deux modèles.' }],
+        title: 'Classification de messages toxiques dans les jeux en ligne', label: 'NLP', team: 'Binôme',
         summary: 'Classer des messages de chat de Dota 2 selon leur niveau de toxicité, en combinant trois jeux de données pour en tirer assez d’exemples.',
         keyFigures: ['41 700 messages', 'F1 macro 0,79'],
         context: 'Trois niveaux de classement : propre, toxicité modérée ou forte. Un sujet choisi en tant que joueur.',
@@ -88,7 +110,8 @@ export const projectGroups: ProjectGroup[] = [
         tools: ['Python', 'pandas', 'scikit-learn', 'PyTorch', 'Hugging Face Transformers'],
       },
       {
-        image: imgFpGrowth, title: 'Règles d’association avec Spark, FP-Growth contre Apriori', label: 'Big Data', team: 'Binôme',
+        image: imgFpGrowth, figures: [{ src: figFpTopItems, caption: 'Les 15 produits les plus fréquents dans les transactions.' }, { src: figFpTime, caption: 'Répartition du temps d’exécution de FP-Growth (39 s au total).' }],
+        title: 'Règles d’association avec Spark, FP-Growth contre Apriori', label: 'Big Data', team: 'Binôme',
         summary: 'Trouver quels produits s’achètent ensemble à partir de transactions e-commerce, avec FP-Growth sur Spark et un stockage HDFS.',
         keyFigures: ['18 319 transactions', '2 155 règles en 39 s'],
         context: 'Comparaison de FP-Growth et Apriori dans un environnement distribué Hadoop et PySpark. FP-Growth était ma partie.',
@@ -98,7 +121,8 @@ export const projectGroups: ProjectGroup[] = [
         tools: ['PySpark', 'Spark SQL', 'HDFS', 'Parquet', 'Jupyter'],
       },
       {
-        image: imgSpotify, title: 'Clustering de morceaux Spotify', label: 'Apprentissage non supervisé', team: 'Individuel, 8 jours',
+        image: imgSpotify, figures: [{ src: figSpotifyTsne, caption: 'Clusters K-Means projetés en t-SNE.' }, { src: figSpotifySilhouette, caption: 'Score de silhouette des trois méthodes de clustering.' }],
+        title: 'Clustering de morceaux Spotify', label: 'Apprentissage non supervisé', team: 'Individuel, 8 jours',
         summary: 'Regrouper environ 90 000 morceaux en catégories à partir des seules caractéristiques audio, et comparer trois algorithmes de clustering.',
         keyFigures: ['89 741 morceaux', '3 algorithmes comparés'],
         context: 'Les genres sont mis de côté pendant le clustering et servent seulement à valider les groupes obtenus. L’objectif est d’identifier l’algorithme le plus adapté.',
@@ -108,7 +132,8 @@ export const projectGroups: ProjectGroup[] = [
         tools: ['Python', 'pandas', 'scikit-learn', 'scipy', 'seaborn'],
       },
       {
-        image: imgAstar, title: 'Planification multi-agents, A* contre A* coopératif', label: 'Recherche heuristique', team: 'Binôme',
+        image: imgAstar, figures: [{ src: figAstarGrid, caption: 'Le visualiseur : la grille, les obstacles et le trajet de chaque agent.' }, { src: figAstarResults, caption: 'A* indépendant contre A* coopératif : makespan, nombre de pas, collisions et taux de réussite.' }, { src: figAstarCompletion, caption: 'Nombre de pas de chaque agent pour atteindre son objectif.' }],
+        title: 'Planification multi-agents, A* contre A* coopératif', label: 'Recherche heuristique', team: 'Binôme',
         summary: 'Comparer l’A* indépendant et l’A* coopératif avec sept agents sur une grille partagée, pour voir si le second évite les collisions sans ralentir la flotte.',
         keyFigures: ['0 collision contre 4', 'Même durée totale'],
         context: 'Sept agents partagent une grille de 30 par 30 et doivent atteindre leur but sans collision. L’A* coopératif planifie dans l’espace et le temps, en réservant les cases occupées à chaque pas.',
@@ -148,7 +173,7 @@ export const publication = {
   authors: 'Hanitriniaina, E.T.G., Ramwodin, L.S.',
   year: 2026,
   title: 'A Comparative Evaluation of SHAP and LIME for Explainable Machine Learning-Based Intrusion Detection',
-  status: 'Accepté à NMITCON 2026 (IEEE, Bengaluru)',
+  status: 'Accepté à NMITCON 2026 (IEEE, Bengaluru, Inde)',
   url: 'https://ieeexplore.ieee.org/document/11754383',
   summary: 'Les systèmes de détection d’intrusion à base de machine learning restent difficiles à interpréter. L’article compare SHAP et LIME sur un Random Forest et un autoencodeur entraînés sur CICIDS2017 : accord des classements, temps de calcul et stabilité. Aucune des deux méthodes n’est meilleure partout. Sur du trafic réseau rejoué, les prédictions s’effondrent alors que les explications restent presque identiques : une explication stable ne garantit donc pas que le modèle fonctionne encore.',
 };
